@@ -3,7 +3,7 @@ use actix_web::{HttpRequest, HttpResponse, Responder};
 use crate::resources;
 
 pub const SUSPICIOUS: &[&str] = &[
-    ".env", ".php", ".asp", ".aspx", ".jsp", ".cgi", ".sqlite", ".db", ".db-shm", ".db-wal", ".tmp", ".old", "admin", ".git", "../", "~"
+    ".env", ".php", ".asp", ".aspx", ".jsp", ".cgi", ".sqlite", ".db", ".db-shm", ".db-wal", ".tmp", ".old", "admin", ".git", "../", "~", "\\", ".bak"
 ];
 
 pub async fn is_suspicious(req: HttpRequest) -> impl Responder {    

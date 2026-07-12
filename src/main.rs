@@ -112,12 +112,20 @@ async fn get_public_key(req: HttpRequest) -> Result<HttpResponse, ActixError> {
     }
 }
 
+async fn strip_trailing_slash(req: HttpRequest) -> HttpResponse {
+    let path = req.path().trim_end_matches('/');
+
+    HttpResponse::PermanentRedirect()
+        .append_header(("Location", path))
+        .finish()
+}
+
 #[actix_web::main]
 async fn main() -> io::Result<()> {
     // ratelimiting with governor
     let governor_conf = GovernorConfigBuilder::default()
-        .requests_per_second(100000)
-        .requests_per_hour(10000000)
+        .requests_per_second(100_000)
+        .requests_per_hour(10_000_000)
         .finish()
         .unwrap();
 
@@ -143,23 +151,23 @@ async fn main() -> io::Result<()> {
             // html
             .route("/", web::get().to(resources::static_index))
             .route("/tools", web::get().to(resources::static_tools))
+            .route("/tools/", web::get().to(strip_trailing_slash))
             .route("/about", web::get().to(resources::static_about))
+            .route("/about/", web::get().to(strip_trailing_slash))
             .route("/projects", web::get().to(resources::static_projects))
+            .route("/projects/", web::get().to(strip_trailing_slash))
             .route("/misc", web::get().to(resources::static_miscellaneous))
+            .route("/misc/", web::get().to(strip_trailing_slash))
             .route("/minesweeper", web::get().to(resources::static_minesweeper))
             .route("/snake", web::get().to(resources::static_snake))
             .route("/base64", web::get().to(resources::static_base64))
             .route("/timestamp", web::get().to(resources::static_timestamp))
             .route("/keys", web::get().to(resources::static_keys))
-            .route("/support{args}*", web::get().to(resources::static_support))
             .route("/ec", web::get().to(resources::static_environmental_cycles))
+            .route("/support{args}*", web::get().to(resources::static_support))
             .route("/legal/privacy{args}*", web::get().to(resources::static_privacy))
             .route("/legal/cookies{args}*", web::get().to(resources::static_cookies))
             .route("/legal/tos{args}*", web::get().to(resources::static_tos))
-            .route("/wordle.min.js", web::get().to(resources::static_wordle_js))
-            .route("/sitemap.xml", web::get().to(resources::static_sitemap_xml))
-            .route("/api/gc", web::post().to(gc_interface::great_circle_post))
-            .route("/api/gc/{lat_1}/{lon_1}/{lat_2}/{lon_2}", web::get().to(gc_interface::great_circle_get))
             // icons
             .route("/android-chrome-192x192.png", web::get().to(resources::static_android_chrome_192))
             .route("/apple-touch-icon.png", web::get().to(resources::static_apple_touch_icon))
@@ -171,7 +179,13 @@ async fn main() -> io::Result<()> {
             // other shit
             .route("/static-ish/{filename}", web::get().to(static_ish))
             .route("/keys/{key_type}/{id}", web::get().to(get_public_key))
+            .route("/sitemap.xml", web::get().to(resources::static_sitemap_xml))
+            .route("/wordle.min.js", web::get().to(resources::static_wordle_js))
             .default_service(web::to(get_out::is_suspicious))
+            // great circle calc
+            .route("/api/gc", web::post().to(gc_interface::great_circle_post))
+            .route("/api/gc/airport", web::post().to(gc_interface::great_circle_post_airport))
+            .route("/api/gc/{lat_1}/{lon_1}/{lat_2}/{lon_2}", web::get().to(gc_interface::great_circle_get))
     })
     .bind("0.0.0.0:8080")?
     .workers(8)
