@@ -184,7 +184,6 @@ async fn main() -> io::Result<()> {
             .default_service(web::to(get_out::is_suspicious))
             // great circle calc
             .route("/api/gc", web::post().to(gc_interface::great_circle_post))
-            .route("/api/gc/airport", web::post().to(gc_interface::great_circle_post_airport))
             .route("/api/gc/{lat_1}/{lon_1}/{lat_2}/{lon_2}", web::get().to(gc_interface::great_circle_get))
     })
     .bind("0.0.0.0:8080")?

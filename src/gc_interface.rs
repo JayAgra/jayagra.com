@@ -28,12 +28,6 @@ pub async fn great_circle_post(data: web::Json<[gc::Coordinate; 2]>) -> Result<H
     ))
 }
 
-pub async fn great_circle_post_airport(data: web::Json<[String; 2]>) -> Result<HttpResponse, ActixError> {
-    // TODO: Download airport data crate and make this endpoint
-
-    Ok(HttpResponse::NotImplemented().body("body"))
-}
-
 pub async fn great_circle_get(req: HttpRequest) -> Result<HttpResponse, ActixError> {
     fn parse_parameter(param: Option<&str>) -> Result<f64, ActixError> {
         param
