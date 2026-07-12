@@ -180,6 +180,7 @@ async fn main() -> io::Result<()> {
             .route("/static-ish/{filename}", web::get().to(static_ish))
             .route("/keys/{key_type}/{id}", web::get().to(get_public_key))
             .route("/sitemap.xml", web::get().to(resources::static_sitemap_xml))
+            .route("/robots.txt", web::get().to(resources::static_robots_txt))
             .route("/wordle.min.js", web::get().to(resources::static_wordle_js))
             .default_service(web::to(get_out::is_suspicious))
             // great circle calc

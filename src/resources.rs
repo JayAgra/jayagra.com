@@ -21,6 +21,7 @@ const PRIVACY_HTML: &str = include_str!("../public/privacy.html");
 const COOKIES_HTML: &str = include_str!("../public/cookies.html");
 const TOS_HTML: &str = include_str!("../public/tos.html");
 const WORDLE_JS: &str = include_str!("../public/wordle.min.js");
+const ROBOTS_TXT: &str = include_str!("../public/robots.txt");
 const SITEMAP_XML: &str = include_str!("../public/sitemap.xml");
 
 const NOT_FOUND_HTML: &str = include_str!("../public/404.html");
@@ -109,6 +110,10 @@ pub async fn static_tos() -> HttpResponse {
 
 pub async fn static_wordle_js() -> HttpResponse {
     HttpResponse::Ok().content_type(ContentType::html()).body(WORDLE_JS)
+}
+
+pub async fn static_robots_txt() -> HttpResponse {
+    HttpResponse::Ok().content_type(ContentType::plaintext()).body(ROBOTS_TXT)
 }
 
 pub async fn static_sitemap_xml() -> HttpResponse {
