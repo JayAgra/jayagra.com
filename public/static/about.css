@@ -1,7 +1,8 @@
 :root {
     --employerLogoLufthansaFg: #fff;
-    --employerLogoLufthansaBg: #05164d;
-    /* --employerLogoLufthansaFa: #ffad00; */
+    --employerLogoLufthansaBg: #243f9b;
+    --employerLogoLufthansaFa: #05164d;
+    --employerLogoLufthansaBa: #fff;
 }
 
 .aboutContainer {
@@ -98,17 +99,18 @@
     height: 5rem;
     width: 5rem;
     margin-right: 1rem;
-    clip-path: circle(50%);
+    /* clip-path: circle(50%); */
+    clip-path: inset(0% 0% 0% 0% round 15px);
 }
 
 .lufthansaLogo {
     background-color: var(--employerLogoLufthansaBg);
-    transition: all ease-out 0.5s;
+    transition: all linear 0.125s;
 }
 
 /* .lufthansaLogo:hover {
-    background-color: var(--employerLogoLufthansaFa);
-    transition: all ease-out 0.5s;
+    background-color: var(--employerLogoLufthansaBa);
+    transition: all linear 0.125s;
 } */
 
 .lufthansaLogo::after {
@@ -121,13 +123,13 @@
     mask-size: 4rem;
     mask-position: center;
     mask-repeat: no-repeat;
-    transition: all ease-out 0.5s;
+    transition: all linear 0.125s;
 }
 
 /* .lufthansaLogo:hover::after {
-    background-color: var(--employerLogoLufthansaBg);
+    background-color: var(--employerLogoLufthansaFa);
     mask-size: 4.125rem;
-    transition: all ease-out 0.5s;
+    transition: all linear 0.125s;
 } */
 
 .scrollFooter {
