@@ -119,7 +119,7 @@
     height: 5rem;
     position: absolute;
     background-color: var(--employerLogoLufthansaFg);
-    mask-image: url("./lufthansa.svg");
+    mask-image: url("./lgbs.svg");
     mask-size: 4rem;
     mask-position: center;
     mask-repeat: no-repeat;
